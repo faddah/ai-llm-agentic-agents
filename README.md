@@ -4,7 +4,7 @@ A small learning project that builds the same minimal **tool-using AI agent** tw
 
 Each agent is a terminal app. You give it a task on the command line. It sends the task to Claude, and if Claude asks to use a tool (for example, read a file), the agent runs that tool and sends the result back. This repeats until Claude gives a final answer or the turn limit (15) is reached.
 
-```
+```text
 ai-llm-agentic-agents/
 ├── my-python-agent/        # Python version
 │   ├── agent.py            # entry point: reads the task, prints the answer
@@ -71,7 +71,7 @@ The variable disappears when you close the terminal. To make it permanent, add t
 
 Create a file named `.env` in the folder of the version you are using, containing one line:
 
-```
+```dotenv
 ANTHROPIC_API_KEY=sk-ant-your-key-here
 ```
 
