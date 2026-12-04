@@ -25,4 +25,30 @@ TOOLS = [
             "required": ["path"],
         },
     },
+    {
+        "type": "web_search_20260318",
+        "name": "web_search",
+        "max_uses": 5,  # cap searches per request to control cost
+        # Optional:
+        "allowed_domains": [
+            "npr.org",
+            "cnn.com",
+            "washingtonpost.com",
+            "cbsnews.com",
+            "abcnews.go.com",
+            "nbcnews.com",
+            "pbs.org",
+            "wweek.com/",
+            "portlandmercury.com/",
+            "kgw.com/",
+            "koin.com/",
+            "kptv.com/",
+            "katu.com/",
+        ],
+        "user_location": {
+            "type": "approximate",
+            "country": "US",
+            "timezone": "America/Los_Angeles"
+        },
+    },
 ]
