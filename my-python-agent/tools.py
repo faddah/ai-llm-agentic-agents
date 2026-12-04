@@ -38,12 +38,21 @@ TOOLS = [
             "abcnews.go.com",
             "nbcnews.com",
             "pbs.org",
+            # Portland outlets
             "wweek.com/",
             "portlandmercury.com/",
             "kgw.com/",
             "koin.com/",
             "kptv.com/",
             "katu.com/",
+            # Seattle outlets
+            "king5.com",
+            "komonews.com",
+            "kiro7.com",
+            "mynorthwest.com",
+            "kuow.org",
+            "geekwire.com",
+            "thestranger.com",
         ],
         "user_location": {
             "type": "approximate",
