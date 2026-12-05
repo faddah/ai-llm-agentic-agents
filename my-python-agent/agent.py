@@ -1,7 +1,7 @@
 """Entry point: reads the task from the command line and prints the agent's response."""
 import sys
 
-from run_agent import run_agent
+from run_agent import run_agent, __version__
 
 def final_text(message) -> str:
     """Extract and concatenate all text blocks from the response."""
@@ -32,8 +32,13 @@ def sources(message, web_results) -> list:
     return list(seen.values())
 
 if __name__ == "__main__":
+    if "--version" in sys.argv[1:]:
+        print(f"my-python-agent {__version__}")
+        sys.exit(0)
+
     task = " ".join(sys.argv[1:]) or input("You: ")
     resp, search_results = run_agent(task)
+
     if not resp:
         print("Hit the turn limit.")
     else:
