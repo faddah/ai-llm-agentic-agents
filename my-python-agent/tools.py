@@ -53,6 +53,44 @@ TOOLS = [
             "kuow.org",
             "geekwire.com",
             "thestranger.com",
+            "seattletimes.com",
+            # San Francisco outlets
+            "sfchronicle.com",
+            "sfgate.com",
+            "kqed.org",
+            "sfbg.com",
+            "sfgagte.com",
+            "sfweekly.com",
+            "48hills.org",
+            "eastbayexpress.com",
+            "berkeleyside.org",
+            "berkeleyx.org",
+            "berkeleydailyplanet.com",
+            "dailycal.org",
+            "paloaltoonline.com",
+            "metrosiliconvalley.com",
+            "sanjoseinside.com",
+            "theinformation.com",
+            "techcrunch.com",
+            # Los Angeles outlets"
+            "laweekly.com",
+            "pasadenaweekly.com",
+            # Chicago outlets (untested)
+            "chicagoreader.com",
+            "chicago.suntimes.com",
+            "chicagoist.com",
+            "blockclubchicago.org",
+            # New York outlets (untested)
+            "villagevoice.com",  # cSpell:ignore villagevoice
+            "gothamist.com",  # cSpell:ignore gothamist
+            "amny.com",  # cSpell:ignore amny
+            "brooklynpaper.com",  # cSpell:ignore brooklynpaper
+            "queenseagle.com",  # cSpell:ignore queenseagle
+            "queensledger.com",  # cSpell:ignore queensledger
+            "msg.com",  # cSpell:ignore msg
+            "barclayscenter.com",  # cSpell:ignore barclayscenter
+            "brooklynvegan.com",  # cSpell:ignore brooklynvegan
+            "bam.org",
         ],
         "user_location": {
             "type": "approximate",
