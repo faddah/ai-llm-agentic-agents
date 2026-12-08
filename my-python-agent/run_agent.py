@@ -8,7 +8,7 @@ import anthropic
 from run_tool import run_tool
 from tools import TOOLS
 
-__version__ = "1.1.0"
+__version__ = "1.2.0"
 
 client = anthropic.Anthropic()
 # SYSTEM_PROMPT = "You are a helpful assistant with access to tools."
