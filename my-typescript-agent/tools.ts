@@ -55,8 +55,7 @@ export const TOOLS: Anthropic.ToolUnion[] = [
       "sfchronicle.com", // cSpell:ignore sfchronicle
       "sfgate.com", // cSpell:ignore sfgate
       "kqed.org", // cSpell:ignore kqed
-      "sfbg.com", // cSpell:ignore sfbg
-      "sfgagte.com", // cSpell:ignore sfgagte
+      "sfbg.com",// cSpell:ignore sfgagte
       "sfweekly.com", // cSpell:ignore sfweekly
       "48hills.org", // cSpell:ignore 48hills
       "eastbayexpress.com", // cSpell:ignore eastbayexpress

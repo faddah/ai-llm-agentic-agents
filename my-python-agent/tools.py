@@ -59,7 +59,6 @@ TOOLS = [
             "sfgate.com",
             "kqed.org",
             "sfbg.com",
-            "sfgagte.com",
             "sfweekly.com",
             "48hills.org",
             "eastbayexpress.com",
@@ -91,6 +90,7 @@ TOOLS = [
             "barclayscenter.com",  # cSpell:ignore barclayscenter
             "brooklynvegan.com",  # cSpell:ignore brooklynvegan
             "bam.org",
+            "brooklynmuseum.org", 
         ],
         "user_location": {
             "type": "approximate",
