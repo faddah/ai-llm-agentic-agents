@@ -1,12 +1,12 @@
 # AI / LLM Agentic Agents
 
-## Version 1.1.0
+## Version 1.2.0
 
 A small learning project that builds the same minimal **tool-using AI agent** twice: once in **Python** and once in **TypeScript**. Both talk to Claude through the Anthropic API.
 
 Each agent is a terminal app. You give it a task on the command line. It sends the task to Claude, and if Claude asks to use a tool (for example, read a file), the agent runs that tool and sends the result back. This repeats until Claude gives a final answer or the turn limit (15) is reached.
 
-**New in 1.1.0:** both agents can now fetch the **latest news** from the web, with cited sources and publication dates. See [Latest news](#latest-news-new-in-110).
+**New in 1.2.0:** the news search now covers many more sources, adding San Francisco Bay Area, Los Angeles, Chicago, and New York sites, and the Python agent has a `--version` flag. See [Latest news](#latest-news).
 
 ```text
 ai-llm-agentic-agents/
@@ -148,20 +148,41 @@ Try the file tools:
 python agent.py "List the files in this directory, then read agent.py and summarize it."
 ```
 
+To print the version and exit (Python only):
+
+```bash
+python agent.py --version
+```
+
 Run `deactivate` when you are finished to leave the virtual environment.
 
 ---
 
-## Latest news (new in 1.1.0)
+## Latest news
 
-Both agents can answer questions about current events. Version 1.1.0 adds:
+Both agents can answer questions about current events (added in 1.1.0, with more sources in 1.2.0). The feature includes:
 
 - **Today's date in the system prompt**, so Claude knows what "latest" and "today" mean.
-- **Web search** (`web_search_20260318`) restricted to an allow-list of news domains: national outlets (NPR, CNN, CBS, ABC, NBC, PBS), Portland, OR outlets, and Seattle outlets. Edit `allowed_domains` in `tools.ts` / `tools.py` to change them.
+- **Web search** (`web_search_20260318`) restricted to an allow-list of domains (see [News sources](#news-sources)). Edit `allowed_domains` in `tools.ts` / `tools.py` to change them.
 - **Source citations**: after the answer, the app prints a numbered `Sources:` list with each article's title, publication date (when the site provides one, otherwise `date not provided`), and URL.
 - **A result object from the loop.** In TypeScript, `runAgent` now returns `Promise<AgentResult>` (`{ resp, searchResults }`) instead of just the response. In Python, `run_agent` returns `(resp, search_results)`. `resp` is `null` / `None` if the turn limit was hit.
 
 Claude is told to prefer reputable sources from the past 30 days, to mention publication dates, and to cite its sources.
+
+### News sources
+
+| Area | Sites |
+| --- | --- |
+| National | NPR, CNN, The Washington Post, CBS, ABC, NBC, PBS |
+| Portland, OR | Willamette Week, Portland Mercury, KGW, KOIN, KPTV, KATU |
+| Seattle | KING 5, KOMO<!-- cSpell:ignore KOMO -->, KIRO 7, MyNorthwest, KUOW, GeekWire, The Stranger, The Seattle Times |
+| San Francisco Bay Area | SF Chronicle, SFGATE, KQED, SF Bay Guardian, SF Weekly, 48 Hills, East Bay Express, Berkeleyside, berkeleyx.org, Berkeley Daily Planet, The Daily Californian, Palo Alto Online, Metro Silicon Valley, San Jose Inside, The Information, TechCrunch |
+| Los Angeles area | LA Weekly, Pasadena Weekly |
+| Chicago | Chicago Reader, Chicago Sun-Times, Chicagoist, Block Club Chicago |
+| New York | The Village Voice, Gothamist, amNewYork, Brooklyn Paper, Queens Eagle, Queens Ledger, BrooklynVegan |
+| New York venues | Madison Square Garden, Barclays Center, BAM, Brooklyn Museum |
+
+The exact domains are in `allowed_domains`. The search location is set to the US with the `America/Los_Angeles` time zone.
 
 ### Examples
 
@@ -172,6 +193,8 @@ cd my-typescript-agent
 npx tsx --env-file=.env agent.ts "What are the top news stories today?"
 npx tsx --env-file=.env agent.ts "Summarize the latest news in Seattle."
 npx tsx --env-file=.env agent.ts "What is happening in Portland, Oregon this week?"
+npx tsx --env-file=.env agent.ts "What is the latest news in San Francisco?"
+npx tsx --env-file=.env agent.ts "What events are coming up in Brooklyn?"
 ```
 
 Python:
@@ -181,6 +204,8 @@ cd my-python-agent
 python agent.py "What are the top news stories today?"
 python agent.py "Summarize the latest news in Seattle."
 python agent.py "What is happening in Portland, Oregon this week?"
+python agent.py "What is the latest news in Chicago?"
+python agent.py "What events are coming up in Brooklyn?"
 ```
 
 Sample output shape:
@@ -199,7 +224,7 @@ Notes:
 
 - Searches only return pages from the allowed domains, so a question about a topic those sites don't cover may return little. Add domains to `allowed_domains` if needed.
 - Web search costs extra beyond normal token usage, and each run can use up to 5 searches.
-- The Portland and Seattle local domains were added without being individually tested. If a site returns nothing, remove it from the list.
+- Many of the local domains have not been individually tested. If a site returns nothing, remove it from the list. If the API rejects a request because a domain is not accessible to its crawler, remove the domain named in the error.
 
 ---
 
@@ -214,13 +239,15 @@ Notes:
 | `Error: ENOENT` / `No such file` from a tool | The path is relative to the directory you ran the app from. |
 | News answer has no `Sources:` list | Claude answered without searching, or the results had no citations. Ask explicitly for the latest news. |
 | Web search errors or empty results | Web search may need to be enabled for your organization in the Console, or the topic isn't covered by `allowed_domains`. |
+| `400` error saying domains are not accessible to the user agent | A site in `allowed_domains` blocks Anthropic's crawler. Remove the domains named in the error. |
 | Output says `Hit the turn limit.` | The agent used all 15 turns without finishing. Simplify the task. |
 
 ---
 
 ## Version history
 
-| Version | Changes                                                                                                                                    |
-| ------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| 1.1.0   | Latest-news web search with allow-listed domains, dated system prompt, source citations with publication dates, `AgentResult` return type. |
-| 1.0.0   | Initial release: Python and TypeScript agent loops with `read_file` (and `list_files` in Python).                                          |
+| Version | Changes |
+| ------- | ------- |
+| 1.2.0 | More news sources: San Francisco Bay Area, Los Angeles, Chicago, and New York, plus The Seattle Times. `--version` flag for the Python agent. |
+| 1.1.0 | Latest-news web search with allow-listed domains, dated system prompt, source citations with publication dates, `AgentResult` return type. |
+| 1.0.0 | Initial release: Python and TypeScript agent loops with `read_file` (and `list_files` in Python). |
